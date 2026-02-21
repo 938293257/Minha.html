@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diogo Drive Experience | Elite Automotive Angola</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <style>
+        :root {
+            --primary: #e63946;
+            --primary-glow: rgba(230, 57, 70, 0.4);
+            --dark-bg: #050505;
+            --card-bg: #111111;
+            --text-light: #ffffff;
+            --text-dim: #a0a0a0;
+            --border: rgba(255,255,255,0.08);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+       
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--dark-bg); 
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 30px; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--dark-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        .main-header {
+            padding: 25px 0;
+            background: rgba(5, 5, 5, 0.7);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .main-header.scrolled { padding: 15px 0; background: rgba(5, 5, 5, 0.95); }
+        .nav-wrapper { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo { 
+            font-family: 'Syncopate', sans-serif; 
+            font-size: 1.2rem; 
+            color: white;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+        .logo span { color: var(--primary); }
+
+        .nav-links { display: flex; list-style: none; gap: 35px; align-items: center; }
+        .nav-links a { 
+            text-decoration: none; color: var(--text-dim); 
+            font-weight: 600; font-size: 0.75rem; 
+            text-transform: uppercase; letter-spacing: 1.2px;
+            transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--primary); }
+
+        .btn-cta-nav {
+            background: var(--primary);
+            color: white !important;
+            padding: 10px 22px;
+            border-radius: 4px;
+            font-weight: 700 !important;
+            box-shadow: 0 5px 15px var(--primary-glow);
+        }
+
+        
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('supercar.PNG');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+        
+
+        .hero-content { max-width: 700px; }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(230, 57, 70, 0.1);
+            border: 1px solid var(--primary);
+            padding: 6px 18px;
+            border-radius: 50px;
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 7vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 20px;
+            letter-spacing: -3px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            margin-bottom: 35px;
+            max-width: 500px;
+        }
+
+       
+        .filter-section { padding: 100px 0 40px; text-align: center; }
+        .filter-title { font-family: 'Syncopate', sans-serif; font-size: 1.8rem; margin-bottom: 30px; }
+        
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: #111;
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Car Grid */
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 35px;
+            padding-bottom: 100px;
+        }
+
+        .car-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .car-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .car-image-box { height: 250px; position: relative; overflow: hidden; }
+        .car-image { 
+            width: 100%; height: 100%; 
+            background-size: cover; background-position: center; 
+            transition: transform 0.6s ease;
+        }
+        .car-card:hover .car-image { transform: scale(1.1); }
+
+        .price-tag {
+            position: absolute;
+            bottom: 15px; left: 15px;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .car-details { padding: 25px; }
+        .car-category { color: var(--primary); font-size: 0.7rem; font-weight: 800; text-transform: uppercase; }
+        .car-name { font-size: 1.5rem; margin: 8px 0 18px; font-weight: 800; }
+
+        .specs-mini {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        .spec-item { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text-dim); }
+        .spec-item i { color: var(--primary); font-size: 0.9rem; }
+
+        .btn-book {
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-book:hover { background: var(--primary); }
+
+        /* Modal Area */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.98);
+            backdrop-filter: blur(15px);
+            z-index: 2000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-body {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: #0d0d0d;
+            border-radius: 25px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px; right: 20px;
+            background: var(--primary);
+            border: none; color: white;
+            width: 35px; height: 35px;
+            border-radius: 50%; cursor: pointer;
+            z-index: 5;
+        }
+
+        .modal-img { background-size: cover; background-position: center; min-height: 400px; }
+        .modal-content { padding: 45px; }
+
+        .form-input {
+            width: 100%;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            padding: 12px;
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer { padding: 80px 0; border-top: 1px solid var(--border); text-align: center; }
+        .social-icons { display: flex; justify-content: center; gap: 25px; margin-bottom: 30px; }
+        .social-icons i { font-size: 1.5rem; color: var(--text-dim); transition: 0.3s; cursor: pointer; }
+        .social-icons i:hover { color: var(--primary); }
+
+        @media (max-width: 850px) {
+            .modal-body { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .car-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header" id="navbar">
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">DIOGO DRIVE<span> ANGOLA</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="sedan.html">Frota</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                    <li><a href="https://wa.me/244958480438" class="btn-cta-nav">Consultor Online</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="container hero-content">
+            <span class="hero-badge animate__animated animate__fadeInDown">Experiência de Elite</span>
+            <h1 class="animate__animated animate__fadeInLeft">Conduza o<br>Extraordinário.</h1>
+            <p class="animate__animated animate__fadeInUp">Mais do que um test-drive, uma imersão na alta performance. Descubra a nossa frota exclusiva em Luanda.</p>
+            <div class="animate__animated animate__fadeInUp" style="animation-delay: 0.3s">
+                <a href="sedan.html" class="btn-book" style="padding: 15px 40px; background: var(--primary); border: none;">Explorar Modelos</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="frota">
+        <div class="filter-section">
+            <h2 class="filter-title">Seleção de Prestígio</h2>
+            <div class="filter-tabs">
+                <button class="tab-btn active" onclick="filterCars('todos', this)">Todos</button>
+                <button class="tab-btn" onclick="filterCars('SUV', this)">SUVs</button>
+                <button class="tab-btn" onclick="filterCars('Esportivo', this)">Esportivos</button>
+                <button class="tab-btn" onclick="filterCars('Executivo', this)">Executivos</button>
+            </div>
+        </div>
+
+        <div class="car-grid" id="carGrid">
+            </div>
+    </section>
+
+    <div class="modal-overlay" id="modalBooking">
+        <div class="modal-body animate__animated animate__zoomIn">
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-img" id="modalHeroImg"></div>
+            <div class="modal-content">
+                <h2 id="mTitle" style="font-size: 1.8rem; margin-bottom: 5px;"></h2>
+                <p id="mSpecs" style="color: var(--primary); font-weight: 700; margin-bottom: 25px;"></p>
+                
+                <div class="form-group">
+                    <label style="font-size: 0.7rem; color: #555; text-transform: uppercase;">Seu Nome</label>
+                    <input type="text" id="uName" class="form-input" placeholder="Ex: João Manuel">
+                </div>
+                <div class="form-group">
+                    <label style="font-size: 0.7rem; color: #555; text-transform: uppercase;">Data Desejada</label>
+                    <input type="date" id="uDate" class="form-input">
+                </div>
+                <p style="font-size: 0.75rem; color: var(--text-dim); margin-bottom: 20px;">
+                    * Ao confirmar, você será redirecionado para o consultor no WhatsApp para finalizar os detalhes.
+                </p>
+                <button class="btn-book" onclick="sendToWhatsapp()" style="background: #25D366; border-color: #25D366; color: white;">
+                    <i class="fab fa-whatsapp"></i> Confirmar no WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="social-icons">
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-linkedin-in"></i>
+            </div>
+            <p style="color: var(--text-dim); font-size: 0.9rem;">
+                &copy; 2026 Diogo Drive Experience Angola. Luanda, Popula.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        
+        const frota = [
+            { id: 1, marca: 'Range Rover', modelo: 'Sport V8', cat: 'SUV', motor: '4.4 Twin-Turbo', cv: '626cv', zero_cem: '4.3s', img: 'ranger sport.PNG', preco: '150.000' },
+            { id: 2, marca: 'Lexus', modelo: 'LX600 Executive', cat: 'SUV', motor: '3.5 V6 Biturbo', cv: '409cv', zero_cem: '6.9s', img: 'lx600.PNG', preco: '120.000' },
+            { id: 3, marca: 'Mercedes', modelo: 'G63 Brabus 800', cat: 'Esportivo', motor: 'V8 800cv', cv: '800cv', zero_cem: '4.1s', img: 'Brabus.PNG', preco: '250.000' },
+            { id: 4, marca: 'Audi', modelo: 'RS TT', cat: 'Esportivo', motor: '2.5 TFSI', cv: '400cv', zero_cem: '3.7s', img: 'audi.jpg', preco: '95.000' },
+            { id: 5, marca: 'BMW', modelo: 'M3 Competition', cat: 'Esportivo', motor: '3.0 Bi-Turbo', cv: '510cv', zero_cem: '3.9s', img: 'Bmw m4.PNG', preco: '110.000' },
+            { id: 6, marca: 'KIA', modelo: 'Stinger GT', cat: 'Esportivo', motor: 'V6 3.3 Turbo', cv: '373cv', zero_cem: '4.9s', img: 'stinger (2).jpg', preco: '70.000' },
+            { id: 7, marca: 'Cadillac', modelo: 'Escalade 2026', cat: 'SUV', motor: 'V8 6.2L', cv: '420cv', zero_cem: '5.7s', img: 'cadilac2026.PNG', preco: '180.000' },
+            { id: 8, marca: 'Land Rover', modelo: 'Defender V8', cat: 'SUV', motor: '5.0 Supercharged', cv: '525cv', zero_cem: '5.2s', img: 'suv (2).jpg', preco: '140.000' },
+            { id: 9, marca: 'Jetour', modelo: 'T2 Expedition', cat: 'SUV', motor: '2.0 Turbo', cv: '254cv', zero_cem: '8.1s', img: 'suv.jpg', preco: '55.000' }
+        ];
+
+        let selectedCar = null;
+
+        
+        function renderCars(filter = 'todos') {
+            const grid = document.getElementById('carGrid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'todos' ? frota : frota.filter(c => c.cat === filter);
+
+            filtered.forEach(car => {
+                grid.innerHTML += `
+                    <div class="car-card animate__animated animate__fadeIn">
+                        <div class="car-image-box">
+                            <div class="price-tag">Kz ${car.preco} / Experiência</div>
+                            <div class="car-image" style="background-image: url('${car.img}')"></div>
+                        </div>
+                        <div class="car-details">
+                            <span class="car-category">${car.cat}</span>
+                            <h3 class="car-name">${car.marca} ${car.modelo}</h3>
+                            <div class="specs-mini">
+                                <div class="spec-item"><i class="fas fa-bolt"></i> ${car.cv}</div>
+                                <div class="spec-item"><i class="fas fa-gauge-high"></i> ${car.zero_cem}</div>
+                                <div class="spec-item"><i class="fas fa-cogs"></i> ${car.motor}</div>
+                                <div class="spec-item"><i class="fas fa-shield-halved"></i> Blindado</div>
+                            </div>
+                            <button class="btn-book" onclick="openModal(${car.id})">Agendar Test Drive</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // 3. LOGICA DE FILTRO
+        function filterCars(cat, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderCars(cat);
+        }
+
+        // 4. MODAL & WHATSAPP
+        const modal = document.getElementById('modalBooking');
+
+        function openModal(id) {
+            selectedCar = frota.find(c => c.id === id);
+            document.getElementById('mTitle').innerText = `${selectedCar.marca} ${selectedCar.modelo}`;
+            document.getElementById('mSpecs').innerText = `${selectedCar.motor} | ${selectedCar.cv}`;
+            document.getElementById('modalHeroImg').style.backgroundImage = `url('${selectedCar.img}')`;
+            
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function sendToWhatsapp() {
+            const name = document.getElementById('uName').value;
+            const date = document.getElementById('uDate').value;
+            
+            if(!name || !date) {
+                alert("Por favor, preencha o seu nome e a data desejada.");
+                return;
+            }
+
+            const phone = "244958480438";
+            const text = `Olá Diogo Drive Angola! 👋%0A%0AMeu nome é *${name}*.%0AGostaria de agendar um Test Drive Premium:%0A%0A🚗 Veículo: *${selectedCar.marca} ${selectedCar.modelo}*%0A📅 Data: *${date}*%0A%0AAguarde a confirmação da disponibilidade.`;
+            
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+        }
+
+        // Inicializar
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if(window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        renderCars();
+    </script>
+</body>
+</html>
